@@ -27,7 +27,6 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.PwmControl;
-import com.qualcomm.robotcore.util.Range;
 import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
@@ -317,6 +316,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         telemetry.addLine();
         telemetry.addData("name", detection.metadata.name);
         telemetry.addData("dist (in)", DistanceUnit.INCH.fromUnit(detection.metadata.distanceUnit, detection.ftcPose.range));
+        telemetry.addData("alignment", detection.ftcPose.yaw);
         telemetry.addData("bearing", detection.ftcPose.bearing);
         telemetry.addLine();
 
