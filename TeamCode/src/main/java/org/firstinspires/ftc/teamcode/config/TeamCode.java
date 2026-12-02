@@ -28,8 +28,8 @@ import org.firstinspires.ftc.vision.apriltag.MultiSolverAprilTagProcessorAltImpl
 import org.firstinspires.ftc.vision.apriltag.MultiSolverAprilTagProcessorImpl;
 import org.jetbrains.annotations.Contract;
 
+import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
 
 import lombok.Builder;
 
@@ -51,17 +51,22 @@ public class TeamCode {
     }
 
     public record HardwareGetter(HardwareMap hardwareMap, @Nullable Telemetry telemetry) {
-        // TODO: add to config (Map may not work with Motor.GoBILDA)
-        public final static Map<String, Motor.GoBILDA> motorRpmMap = Map.of(
-                "fld", Motor.GoBILDA.RPM_312,
-                "frd", Motor.GoBILDA.RPM_312,
-                "bld", Motor.GoBILDA.RPM_312,
-                "brd", Motor.GoBILDA.RPM_312,
-                "launch", Motor.GoBILDA.BARE
-        );
+//#if flavor != competition
+        @Configurable
+//#endif
+        private static class MotorRpmConfig {
+            public static Map<String, Motor.GoBILDA> motorRpmMap = new HashMap<>(Map.of(
+                    "fld", Motor.GoBILDA.RPM_312,
+                    "frd", Motor.GoBILDA.RPM_312,
+                    "bld", Motor.GoBILDA.RPM_312,
+                    "brd", Motor.GoBILDA.RPM_312,
+                    "launch", Motor.GoBILDA.BARE,
+                    "intake", Motor.GoBILDA.RPM_312
+            ));
+        }
 
         public Motor.GoBILDA getMotorRpm(final String name) {
-            final Motor.GoBILDA motor = motorRpmMap.get(name);
+            final Motor.GoBILDA motor = MotorRpmConfig.motorRpmMap.get(name);
             if (motor == null) {
                 if (telemetry != null) {
                     telemetry.addData("Motor not in RPM map", name);
@@ -223,6 +228,24 @@ public class TeamCode {
         }
 
         @NonNull
+        @Contract("_ -> new")
+        public MotorEx getMotor(final String name) {
+            return getMotor(name, org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.useMotorExVelo);
+        }
+
+        @NonNull
+        @Contract("_, _ -> new")
+        public MotorEx getMotor(final String name, final boolean useMotorExVelo) {
+            final MotorEx m = useMotorExVelo
+                    ? new MotorExVelo(hardwareMap, name, getMotorRpm(name))
+                    : new MotorEx(hardwareMap, name, getMotorRpm(name));
+            m.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
+            m.setInverted(DriveConfig.DriveDirPanels.getDir(name) == DcMotorSimple.Direction.REVERSE);
+            m.stopAndResetEncoder();
+            return m;
+        }
+
+        @NonNull
         @Contract(" -> new")
         public Motors getMotors() {
             return getMotors(org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.useMotorExVelo);
@@ -230,24 +253,12 @@ public class TeamCode {
 
         @NonNull
         @Contract("_ -> new")
-        public Motors getMotors(boolean useMotorExVelo) {
-            final Function<String, MotorEx> motor = useMotorExVelo
-                    ? name -> new MotorExVelo(hardwareMap, name, getMotorRpm(name))
-                    : name -> new MotorEx(hardwareMap, name, getMotorRpm(name));
-
-            final Function<String, MotorEx> apply = name -> {
-                final MotorEx m = motor.apply(name);
-                m.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
-                m.setInverted(DriveConfig.DriveDirPanels.getDir(name) == DcMotorSimple.Direction.REVERSE);
-                m.stopAndResetEncoder();
-                return m;
-            };
-
+        public Motors getMotors(final boolean useMotorExVelo) {
             return new Motors(
-                    apply.apply("fld"),
-                    apply.apply("frd"),
-                    apply.apply("bld"),
-                    apply.apply("brd")
+                    getMotor("fld", useMotorExVelo),
+                    getMotor("frd", useMotorExVelo),
+                    getMotor("bld", useMotorExVelo),
+                    getMotor("brd", useMotorExVelo)
             );
         }
     }

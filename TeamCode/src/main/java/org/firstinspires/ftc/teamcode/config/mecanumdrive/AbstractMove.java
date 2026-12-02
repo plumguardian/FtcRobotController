@@ -21,7 +21,6 @@ public abstract class AbstractMove extends OpMode {
     @Configurable
 //#endif
     public static class MoveToEndPanels {
-        // Don't manually change values. Control it with panels.
         public static double movePower = 0.5;
     }
 

@@ -21,13 +21,11 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.PwmControl;
 import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
-import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
-import com.seattlesolvers.solverslib.hardware.servos.ServoExGroup;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
@@ -42,7 +40,7 @@ public class Drive extends OpMode {
     private IMU imu;
     private DcMotorEx launch;
     private double launchTicks;
-    private ServoExGroup gate;
+    private MotorEx intake;
     private GamepadEx gamepad;
 //#if flavor != competition
     private TelemetryManager.TelemetryWrapper panelsTelemetry;
@@ -131,14 +129,7 @@ public class Drive extends OpMode {
         telemetry.addData("SolversLib ticks/second", hardwareGetter.getMotorRpm("launch").getAchievableMaxTicksPerSecond());
 //#endif
 
-        gate = new ServoExGroup(
-                new ServoEx(hardwareMap, "gate1", 300.0)
-                        .setInverted(true)
-                        .setPwm(new PwmControl.PwmRange(500, 2500)),
-                new ServoEx(hardwareMap, "gate2", 300.0)
-                        .setInverted(false)
-                        .setPwm(new PwmControl.PwmRange(500, 2500))
-        );
+        intake = hardwareGetter.getMotor("intake");
 
 //#if flavor != competition
         if (USE_PANELS_GAMEPAD) {
@@ -218,21 +209,21 @@ public class Drive extends OpMode {
 
         // TODO: does this break panels?
         if (gamepad.wasJustPressed(GamepadKeys.Button.DPAD_RIGHT))
-            DriveConfig.LaunchPanels.SPEED_FIRE += 0.01;
+            DriveConfig.LaunchPanels.LAUNCH_FIRE += 0.01;
         if (gamepad.wasJustPressed(GamepadKeys.Button.DPAD_LEFT))
-            DriveConfig.LaunchPanels.SPEED_FIRE -= 0.01;
+            DriveConfig.LaunchPanels.LAUNCH_FIRE -= 0.01;
         if (gamepad.wasJustPressed(GamepadKeys.Button.DPAD_UP))
-            DriveConfig.LaunchPanels.SPEED_FIRE += 0.1;
+            DriveConfig.LaunchPanels.LAUNCH_FIRE += 0.1;
         if (gamepad.wasJustPressed(GamepadKeys.Button.DPAD_DOWN))
-            DriveConfig.LaunchPanels.SPEED_FIRE -= 0.1;
+            DriveConfig.LaunchPanels.LAUNCH_FIRE -= 0.1;
 
-        telemetry.addData("Shooting speed", DriveConfig.LaunchPanels.SPEED_FIRE);
+        telemetry.addData("Shooting speed", DriveConfig.LaunchPanels.LAUNCH_FIRE);
 
         double speed;
         if (gamepad.getButton(GamepadKeys.Button.CROSS))
-            speed = DriveConfig.LaunchPanels.SPEED_FIRE;
+            speed = DriveConfig.LaunchPanels.LAUNCH_FIRE;
         else if (gamepad.getButton(GamepadKeys.Button.SQUARE))
-            speed = DriveConfig.LaunchPanels.SPEED_SUCK;
+            speed = DriveConfig.LaunchPanels.LAUNCH_SUCK;
         else
             speed = 0.0;
         launch.setVelocity(speed * launchTicks);
@@ -242,18 +233,12 @@ public class Drive extends OpMode {
         panelsTelemetry.addData("Launch velo", launch.getVelocity());
 //#endif
 
-        double angle;
         if (gamepad.getButton(GamepadKeys.Button.CIRCLE))
-            angle = DriveConfig.LaunchPanels.ANGLE_LOAD;
+            speed = DriveConfig.LaunchPanels.INTAKE_LOAD;
         else if (gamepad.getButton(GamepadKeys.Button.TRIANGLE))
-            angle = DriveConfig.LaunchPanels.ANGLE_FIRE;
+            speed = DriveConfig.LaunchPanels.INTAKE_PUSH;
         else
-            angle = DriveConfig.LaunchPanels.ANGLE_NEUTRAL;
-        gate.set(angle);
-    }
-
-    @Override
-    public void stop() {
-        launch.setPower(0D);
+            speed = 0.0;
+        intake.set(speed);
     }
 }
