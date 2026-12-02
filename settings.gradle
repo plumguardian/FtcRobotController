@@ -15,7 +15,7 @@ pluginManagement {
                         "com.github.plumguardian.preprocessor:preprocessor:${requested.version}"
                 )
                 case 'dev.tocraft.preprocessor.android' -> useModule(
-                        "com.github.plumguardian.preprocessor:preprocessor.android:${requested.version}"
+                        "com.github.plumguardian.preprocessor:android:${requested.version}"
                 )
             }
         }
