@@ -14,7 +14,6 @@ public class MotorExVelo extends MotorEx {
     @Configurable
 //#endif
     private static class MotorExVeloConfig {
-        // Don't manually change values. Control it with panels.
         // -1 uses default bufferFraction
         public static double bufferFraction = -1.0;
     }
