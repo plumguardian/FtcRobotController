@@ -7,7 +7,7 @@ import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPan
 
 import androidx.annotation.NonNull;
 
-//#if !match
+//#if flavor != competition
 import static org.firstinspires.ftc.teamcode.config.TeamCode.MessageConfig.printMessage;
 import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.USE_PANELS_GAMEPAD;
 import com.bylazar.configurables.annotations.Configurable;
@@ -47,13 +47,13 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
     private double launchTicks;
     private MotorEx intake;
     private GamepadEx gamepad;
-//#if !match
+//#if flavor != competition
     private TelemetryManager.TelemetryWrapper panelsTelemetry;
 //#endif
     private double currentYaw;
     private double targetYaw;
 
-//#if !match
+//#if flavor != competition
     @Configurable
 //#endif
     private static class CameraAimPanels {
@@ -72,7 +72,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
 
     @Override
     public void init() {
-//#if !match
+//#if flavor != competition
         panelsTelemetry = PanelsTelemetry.INSTANCE.getFtcTelemetry();
         telemetry = new DualTelemetry(telemetry, panelsTelemetry);
 //#endif
@@ -134,7 +134,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         */
 
         mecanumDrive =
-//#if !match
+//#if flavor != competition
                 new MecanumDrivePanels(false, frontLeftDrive, frontRightDrive, backLeftDrive, backRightDrive, PanelsTelemetry.INSTANCE.getFtcTelemetry());
 //#else
 //$$                 new MecanumDrive(false, frontLeftDrive, frontRightDrive, backLeftDrive, backRightDrive);
@@ -150,7 +150,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         launch.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         launch.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         launchTicks = launch.getMotorType().getAchieveableMaxTicksPerSecond();
-//#if !match
+//#if flavor != competition
         telemetry.addData("RPM", launch.getMotorType().getMaxRPM());
         telemetry.addData("ticks/second", launchTicks);
         telemetry.addData("SolversLib ticks/second", hardwareGetter.getMotorRpm("launch").getAchievableMaxTicksPerSecond());
@@ -158,7 +158,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
 
         intake = hardwareGetter.getMotor("intake");
 
-//#if !match
+//#if flavor != competition
         if (USE_PANELS_GAMEPAD) {
             gamepad = new GamepadEx(PanelsGamepad.INSTANCE.getFirstManager().getAsFTCGamepad());
             telemetry.addLine("Using online gamepad");
@@ -177,7 +177,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
 
     @Override
     public void loop() {
-//#if !match
+//#if flavor != competition
         if (USE_PANELS_GAMEPAD) {
             gamepad.gamepad = PanelsGamepad.INSTANCE.getFirstManager().getAsFTCGamepad();
             telemetry.addLine("Using online gamepad");
@@ -189,7 +189,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         if (gamepad.wasJustPressed(GamepadKeys.Button.OPTIONS))
             CameraAimPanels.target = CameraAimPanels.target == 'B' ? 'R' : 'B';
 
-//#if !match
+//#if flavor != competition
         if (DriveConfig.updateAndCheckYawToggle()) {
             telemetry.addLine("IMU reset (panels)");
             imu.resetYaw();
@@ -223,7 +223,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         telemetry.addLine("Press CIRCLE to load");
         telemetry.addData("Target", CameraAimPanels.target);
 
-//#if !match
+//#if flavor != competition
         panelsTelemetry.addData("yaw", currentYaw);
         panelsTelemetry.addData("pitch", angles.getPitch(AngleUnit.DEGREES));
         panelsTelemetry.addData("roll", angles.getRoll(AngleUnit.DEGREES));
@@ -281,7 +281,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         else
             speed = 0.0;
         launch.setVelocity(speed * launchTicks);
-//#if !match
+//#if flavor != competition
         panelsTelemetry.addData("Launch pos", launch.getCurrentPosition());
         panelsTelemetry.addData("Launch target pos", launch.getTargetPosition());
         panelsTelemetry.addData("Launch velo", launch.getVelocity());
