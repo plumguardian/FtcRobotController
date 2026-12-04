@@ -20,19 +20,17 @@ import com.seattlesolvers.solverslib.gamepad.ToggleButtonReader;
 
 import lombok.experimental.UtilityClass;
 
-@Utility(name = "Maintain Servo", description = "Holds the provided servos at an angle")
+@Utility(name = "Maintain Servo", description = "Holds the provided servo at an angle")
 public class MaintainServo extends OpMode {
 //#if flavor != competition
     @Configurable
 //#endif
     @UtilityClass
     private class ServoTestPanels {
-        public String ID1 = "gate1";
-        public String ID2 = "gate2";
+        public String ID = "testServo";
     }
 
-    private ServoImplEx gate1;
-    private ServoImplEx gate2;
+    private ServoImplEx servo;
     private GamepadEx gamepad;
     private double pos;
     private ToggleButtonReader halt;
@@ -46,17 +44,12 @@ public class MaintainServo extends OpMode {
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
-        gate1 = hardwareMap.get(ServoImplEx.class, ServoTestPanels.ID1);
-        gate2 = hardwareMap.get(ServoImplEx.class, ServoTestPanels.ID2);
-        gate1.setDirection(Servo.Direction.REVERSE);
-        gate2.setDirection(Servo.Direction.FORWARD);
-        gate1.setPwmRange(new PwmControl.PwmRange(500, 2500));
-        gate2.setPwmRange(new PwmControl.PwmRange(500, 2500));
-        gate1.setPwmEnable();
-        gate2.setPwmEnable();
+        servo = hardwareMap.get(ServoImplEx.class, ServoTestPanels.ID);
+        servo.setDirection(Servo.Direction.FORWARD);
+        servo.setPwmRange(new PwmControl.PwmRange(500, 2500));
+        servo.setPwmEnable();
 
-        telemetry.addData("Name (1)", gate1.getDeviceName());
-        telemetry.addData("Name (2)", gate2.getDeviceName());
+        telemetry.addData("Name", servo.getDeviceName());
 
 //#if flavor != competition
         if (USE_PANELS_GAMEPAD) {
@@ -73,7 +66,7 @@ public class MaintainServo extends OpMode {
 
         telemetry.addLine("Use DPAD left/right to change the angle by 10 degrees");
         telemetry.addLine("Use DPAD up/down to change the angle by 1 degree");
-        telemetry.addLine("Press the X/A to halt the servos");
+        telemetry.addLine("Press the X/A to halt the servo");
         telemetry.update();
     }
 
@@ -101,8 +94,7 @@ public class MaintainServo extends OpMode {
             telemetry.addLine("Halted");
         } else {
             double angle = pos / 300.0;
-            gate1.setPosition(angle);
-            gate2.setPosition(angle);
+            servo.setPosition(angle);
         }
 
         telemetry.addData("Angle", pos);
