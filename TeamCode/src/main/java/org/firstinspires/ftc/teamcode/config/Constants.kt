@@ -12,10 +12,10 @@ import org.jetbrains.annotations.Contract
 object Constants {
     @JvmField
     val MECANUM_CONFIG = MecanumConfig { c ->
-        c.frontLeftName.set("fld")
-        c.backLeftName.set("bld")
-        c.frontRightName.set("frd")
-        c.backRightName.set("brd")
+        c.frontLeftName.set(DriveConfig.MotorName.FLD.name)
+        c.backLeftName.set(DriveConfig.MotorName.BLD.name)
+        c.frontRightName.set(DriveConfig.MotorName.FRD.name)
+        c.backRightName.set(DriveConfig.MotorName.BRD.name)
 
         c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE)
         c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE)

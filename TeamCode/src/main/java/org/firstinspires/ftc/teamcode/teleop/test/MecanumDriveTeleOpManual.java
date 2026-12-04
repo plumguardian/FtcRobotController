@@ -24,7 +24,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.config.DriveConfig;
-import org.firstinspires.ftc.teamcode.config.TeamCode;
+import org.firstinspires.ftc.teamcode.config.HardwareGetter;
 
 @TeleOp(name = "Mecanum Drive (Manual)", group = "Testing")
 public class MecanumDriveTeleOpManual extends OpMode {
@@ -44,10 +44,10 @@ public class MecanumDriveTeleOpManual extends OpMode {
     private boolean useVelocity;
 
     @NonNull
-    private DcMotorEx motor(String name) {
-        final DcMotorEx m = hardwareMap.get(DcMotorEx.class, name);
+    private DcMotorEx motor(DriveConfig.MotorName name) {
+        final DcMotorEx m = hardwareMap.get(DcMotorEx.class, name.name);
         m.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        m.setDirection(DriveConfig.DriveDirPanels.getDir(name));
+        m.setDirection(DriveConfig.MotorConfig.motorDirMap.get(name));
         m.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         return m;
     }
@@ -57,10 +57,10 @@ public class MecanumDriveTeleOpManual extends OpMode {
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
-        frontLeftDrive = motor("fld");
-        frontRightDrive = motor("frd");
-        backLeftDrive = motor("bld");
-        backRightDrive = motor("brd");
+        frontLeftDrive = motor(DriveConfig.MotorName.FLD);
+        frontRightDrive = motor(DriveConfig.MotorName.FRD);
+        backLeftDrive = motor(DriveConfig.MotorName.BLD);
+        backRightDrive = motor(DriveConfig.MotorName.BRD);
 
         if (enableHardwareEncoders) {
             telemetry.addLine("Using hardware encoders");
@@ -84,7 +84,7 @@ public class MecanumDriveTeleOpManual extends OpMode {
 
         telemetry.update();
 
-        imu = new TeamCode.HardwareGetter(hardwareMap, telemetry).getIMU();
+        imu = new HardwareGetter(hardwareMap, telemetry).getIMU();
 
 //#if flavor != competition
         panelsTelemetry = PanelsTelemetry.INSTANCE.getFtcTelemetry();
