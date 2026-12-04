@@ -15,7 +15,8 @@ import com.qualcomm.robotcore.hardware.configuration.typecontainers.MotorConfigu
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.config.TeamCode;
+import org.firstinspires.ftc.teamcode.config.DriveConfig;
+import org.firstinspires.ftc.teamcode.config.HardwareGetter;
 
 import lombok.experimental.UtilityClass;
 
@@ -37,9 +38,9 @@ public class PrintDebug extends LinearOpMode {
 //#if flavor != competition
         telemetry = new DualTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry());
 //#endif
-        final TeamCode.HardwareGetter hardwareGetter = new TeamCode.HardwareGetter(hardwareMap, telemetry);
-        final Motor.GoBILDA hardwareFld = hardwareGetter.getMotorRpm("fld");
-        final MotorConfigurationType fld = hardwareMap.get(DcMotor.class, "fld").getMotorType();
+        final HardwareGetter hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
+        final Motor.GoBILDA hardwareFld = hardwareGetter.getMotorRpm(DriveConfig.MotorName.FLD);
+        final MotorConfigurationType fld = hardwareMap.get(DcMotor.class, DriveConfig.MotorName.FLD.name).getMotorType();
         final double cpr = fld.getTicksPerRev();
 
         telemetry.setDisplayFormat(Telemetry.DisplayFormat.HTML); // TODO: do i need to set this back?

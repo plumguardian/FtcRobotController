@@ -27,7 +27,7 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.config.DriveConfig;
-import org.firstinspires.ftc.teamcode.config.TeamCode;
+import org.firstinspires.ftc.teamcode.config.HardwareGetter;
 
 import lombok.val;
 
@@ -48,14 +48,14 @@ public class Drive extends OpMode {
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
-        val hardwareGetter = new TeamCode.HardwareGetter(hardwareMap, telemetry);
+        val hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
         val motors = hardwareGetter.getMotors();
         val frontLeftDrive = motors.frontLeft();
         val frontRightDrive = motors.frontRight();
         val backLeftDrive = motors.backLeft();
         val backRightDrive = motors.backRight();
         // TODO: compare motor.getMotorType().getAchieveableMaxTicksPerSecond(); and gobildaType.getAchievableMaxTicksPerSecond();
-        telemetry.addLine(backRightDrive.motor.getMotorType().getAchieveableMaxTicksPerSecond() + " | " + hardwareGetter.getMotorRpm("brd").getAchievableMaxTicksPerSecond()); // FIXME: delete
+        telemetry.addLine(backRightDrive.motor.getMotorType().getAchieveableMaxTicksPerSecond() + " | " + hardwareGetter.getMotorRpm(DriveConfig.MotorName.BRD).getAchievableMaxTicksPerSecond()); // TODO: delete
 
         if (useVelocityControl) {
             telemetry.addLine("Using velocity control");
@@ -123,10 +123,10 @@ public class Drive extends OpMode {
 //#if flavor != competition
         telemetry.addData("RPM", launch.getMotorType().getMaxRPM());
         telemetry.addData("ticks/second", launchTicks);
-        telemetry.addData("SolversLib ticks/second", hardwareGetter.getMotorRpm("launch").getAchievableMaxTicksPerSecond());
+        telemetry.addData("SolversLib ticks/second", hardwareGetter.getMotorRpm(DriveConfig.MotorName.LAUNCH).getAchievableMaxTicksPerSecond());
 //#endif
 
-        intake = hardwareGetter.getMotor("intake");
+        intake = hardwareGetter.getMotor(DriveConfig.MotorName.INTAKE);
 
 //#if flavor != competition
         if (USE_PANELS_GAMEPAD) {

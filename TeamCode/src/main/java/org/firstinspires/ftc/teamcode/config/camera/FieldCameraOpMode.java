@@ -8,7 +8,7 @@ import com.bylazar.field.PanelsField;
 
 import androidx.annotation.NonNull;
 
-import org.firstinspires.ftc.teamcode.config.TeamCode;
+import org.firstinspires.ftc.teamcode.config.HardwareGetter;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
 import java.util.function.Function;
@@ -20,8 +20,8 @@ public abstract class FieldCameraOpMode<T extends AprilTagProcessor> extends Cam
 
     protected FieldCameraOpMode(
             @NonNull Function<
-                    TeamCode.HardwareGetter,
-                    TeamCode.HardwareGetter.Vision<T>
+                    HardwareGetter,
+                    HardwareGetter.Vision<T>
             > visionSupplier
     ) {
         super(visionSupplier);

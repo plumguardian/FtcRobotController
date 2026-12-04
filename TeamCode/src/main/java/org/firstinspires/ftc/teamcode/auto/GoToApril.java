@@ -30,6 +30,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.config.Constants;
+import org.firstinspires.ftc.teamcode.config.HardwareGetter;
 import org.firstinspires.ftc.teamcode.config.TeamCode;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
@@ -97,7 +98,7 @@ public class GoToApril extends OpMode {
 //#endif
         Scheduler.reset();
 
-        val hardwareGetter = new TeamCode.HardwareGetter(hardwareMap, telemetry);
+        val hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
         val vision = hardwareGetter.visionBuilder().get();
 
         final VisionPortal visionPortal = vision.visionPortal();

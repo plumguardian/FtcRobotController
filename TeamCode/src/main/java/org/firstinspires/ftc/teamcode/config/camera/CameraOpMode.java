@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.config.HardwareGetter;
 import org.firstinspires.ftc.teamcode.config.TeamCode;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
@@ -33,8 +34,8 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
 
     @NonNull
     private final Function<
-            TeamCode.HardwareGetter,
-            TeamCode.HardwareGetter.Vision<T>
+            HardwareGetter,
+            HardwareGetter.Vision<T>
     > visionSupplier;
 
 //#if flavor != competition
@@ -47,11 +48,11 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
     }
 
     @SuppressWarnings("UnusedReturnValue")
-    protected TeamCode.HardwareGetter initHardware() {
+    protected HardwareGetter initHardware() {
 //#if flavor != competition
         telemetry = new DualTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry());
 //#endif
-        val hardwareGetter = new TeamCode.HardwareGetter(hardwareMap, telemetry);
+        val hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
         val vision = visionSupplier.apply(hardwareGetter);
         visionPortal = vision.visionPortal();
         try {

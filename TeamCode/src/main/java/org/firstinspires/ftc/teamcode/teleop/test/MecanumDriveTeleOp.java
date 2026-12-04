@@ -25,7 +25,7 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.config.DriveConfig;
-import org.firstinspires.ftc.teamcode.config.TeamCode;
+import org.firstinspires.ftc.teamcode.config.HardwareGetter;
 
 @TeleOp(name = "Mecanum Drive", group = "Testing")
 public class MecanumDriveTeleOp extends OpMode {
@@ -41,14 +41,14 @@ public class MecanumDriveTeleOp extends OpMode {
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
-        final TeamCode.HardwareGetter hardwareGetter = new TeamCode.HardwareGetter(hardwareMap, telemetry);
-        final TeamCode.HardwareGetter.Motors motors = hardwareGetter.getMotors();
+        final HardwareGetter hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
+        final HardwareGetter.Motors motors = hardwareGetter.getMotors();
         final MotorEx frontLeftDrive = motors.frontLeft();
         final MotorEx frontRightDrive = motors.frontRight();
         final MotorEx backLeftDrive = motors.backLeft();
         final MotorEx backRightDrive = motors.backRight();
         // TODO: compare motor.getMotorType().getAchieveableMaxTicksPerSecond(); and gobildaType.getAchievableMaxTicksPerSecond();
-        telemetry.addLine(backRightDrive.motor.getMotorType().getAchieveableMaxTicksPerSecond() + " | " + hardwareGetter.getMotorRpm("brd").getAchievableMaxTicksPerSecond()); // FIXME: delete
+        telemetry.addLine(backRightDrive.motor.getMotorType().getAchieveableMaxTicksPerSecond() + " | " + hardwareGetter.getMotorRpm(DriveConfig.MotorName.BRD).getAchievableMaxTicksPerSecond()); // TODO: delete
 
         if (useVelocityControl) {
             telemetry.addLine("Using velocity control");

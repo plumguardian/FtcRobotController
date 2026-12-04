@@ -5,9 +5,13 @@ import com.bylazar.configurables.annotations.Configurable;
 //#endif
 
 import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.*;
-import androidx.annotation.NonNull;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import lombok.AllArgsConstructor;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass
@@ -24,28 +28,41 @@ public class DriveConfig {
         public boolean USE_PANELS_GAMEPAD = false;
     }
 
+    @AllArgsConstructor
+    public enum MotorName {
+        FLD("fld"),
+        FRD("frd"),
+        BLD("bld"),
+        BRD("brd"),
+        LAUNCH("launch"),
+        INTAKE("intake");
+
+        public final String name;
+    }
+
     // TODO: Map does not support DcMotorSimple.Direction
 //#if flavor != competition
     @Configurable
 //#endif
     @UtilityClass
-    public class DriveDirPanels {
-        public DcMotorSimple.Direction FLD = DcMotorSimple.Direction.REVERSE;
-        public DcMotorSimple.Direction FRD = DcMotorSimple.Direction.FORWARD;
-        public DcMotorSimple.Direction BLD = DcMotorSimple.Direction.REVERSE;
-        public DcMotorSimple.Direction BRD = DcMotorSimple.Direction.FORWARD;
-        public DcMotorSimple.Direction INTAKE = DcMotorSimple.Direction.FORWARD;
+    public class MotorConfig {
+        public Map<MotorName, DcMotorSimple.Direction> motorDirMap = new HashMap<>(Map.of(
+                MotorName.FLD, DcMotorSimple.Direction.REVERSE,
+                MotorName.FRD, DcMotorSimple.Direction.FORWARD,
+                MotorName.BLD, DcMotorSimple.Direction.REVERSE,
+                MotorName.BRD, DcMotorSimple.Direction.FORWARD,
+                MotorName.LAUNCH, DcMotorSimple.Direction.REVERSE,
+                MotorName.INTAKE, DcMotorSimple.Direction.FORWARD
+        ));
 
-        public DcMotorSimple.Direction getDir(@NonNull String name) {
-            return switch (name) {
-                case "fld" -> FLD;
-                case "frd" -> FRD;
-                case "bld" -> BLD;
-                case "brd" -> BRD;
-                case "intake" -> INTAKE;
-                default -> throw new IllegalArgumentException("Unexpected value: " + name);
-            };
-        }
+        public Map<MotorName, Motor.GoBILDA> motorRpmMap = new HashMap<>(Map.of(
+                MotorName.FLD, Motor.GoBILDA.RPM_312,
+                MotorName.FRD, Motor.GoBILDA.RPM_312,
+                MotorName.BLD, Motor.GoBILDA.RPM_312,
+                MotorName.BRD, Motor.GoBILDA.RPM_312,
+                MotorName.LAUNCH, Motor.GoBILDA.BARE,
+                MotorName.INTAKE, Motor.GoBILDA.BARE
+        ));
     }
 
 //#if flavor != competition

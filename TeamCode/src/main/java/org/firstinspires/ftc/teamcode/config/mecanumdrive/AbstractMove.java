@@ -10,7 +10,7 @@ import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 
-import org.firstinspires.ftc.teamcode.config.TeamCode;
+import org.firstinspires.ftc.teamcode.config.HardwareGetter;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
@@ -31,7 +31,7 @@ public abstract class AbstractMove extends OpMode {
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
-        val hardwareGetter = new TeamCode.HardwareGetter(hardwareMap, telemetry);
+        val hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
         val motors = hardwareGetter.getMotors();
         val frontLeftDrive = motors.frontLeft();
         val frontRightDrive = motors.frontRight();
