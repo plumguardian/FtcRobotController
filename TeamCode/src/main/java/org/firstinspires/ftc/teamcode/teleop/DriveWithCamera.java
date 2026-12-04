@@ -1,15 +1,12 @@
 package org.firstinspires.ftc.teamcode.teleop;
 
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.MOTORS_ACTIVE;
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.enableHardwareEncoders;
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.useMotorExVelo;
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.useVelocityControl;
+import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.*;
+import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.*;
 
 import androidx.annotation.NonNull;
 
 //#if flavor != competition
-import static org.firstinspires.ftc.teamcode.config.TeamCode.MessageConfig.printMessage;
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.USE_PANELS_GAMEPAD;
+import static org.firstinspires.ftc.teamcode.config.TeamCode.MessageConfig.*;
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.gamepad.PanelsGamepad;
 import com.bylazar.telemetry.PanelsTelemetry;

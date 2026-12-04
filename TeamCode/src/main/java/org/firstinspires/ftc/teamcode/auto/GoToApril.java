@@ -39,6 +39,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import java.util.ArrayList;
 import java.util.List;
 
+import lombok.experimental.UtilityClass;
 import lombok.val;
 
 @Autonomous(name = "Go To AprilTag", group = "Auto")
@@ -60,13 +61,14 @@ public class GoToApril extends OpMode {
 
     @Configurable
 //#endif
-    private static class GoToAprilTestConfig {
-        public static int stopCount = 1000;
-        public static DistanceUnit unit = DistanceUnit.INCH;
+    @UtilityClass
+    private class GoToAprilTestConfig {
+        public int stopCount = 1000;
+        public DistanceUnit unit = DistanceUnit.INCH;
 //#if flavor != competition
-        public static Field fieldType = Field.DEFAULT_FTC;
+        public Field fieldType = Field.DEFAULT_FTC;
 //#endif
-        public static double standOff = 1.0;
+        public double standOff = 1.0;
     }
 
     private AprilTagProcessor aprilTagProcessor;

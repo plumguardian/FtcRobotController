@@ -8,14 +8,17 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
+import lombok.experimental.UtilityClass;
+
 @SuppressWarnings("unused")
 public class MotorExVelo extends MotorEx {
 //#if flavor != competition
     @Configurable
 //#endif
-    private static class MotorExVeloConfig {
+    @UtilityClass
+    private class MotorExVeloConfig {
         // -1 uses default bufferFraction
-        public static double bufferFraction = -1.0;
+        public double bufferFraction = -1.0;
     }
 
     private double getConfigBufferFraction() {

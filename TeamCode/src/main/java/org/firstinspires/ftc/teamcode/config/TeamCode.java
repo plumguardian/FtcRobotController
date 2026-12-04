@@ -32,19 +32,23 @@ import java.util.HashMap;
 import java.util.Map;
 
 import lombok.Builder;
+import lombok.experimental.UtilityClass;
 
 @SuppressWarnings("unused")
+@UtilityClass
 public class TeamCode {
     /** The fps for the camera (Logitech C270 HD Webcam) */
-    public static final int CAMERA_FPS = 30;
+    public final int CAMERA_FPS = 30;
 
 //#if flavor != competition
     @Configurable
 //#endif
-    public static class MessageConfig {
-        public static String message = "";
-        public static int blankLines = 2;
-        public static void printMessage(Telemetry telemetry) {
+    @UtilityClass
+    public class MessageConfig {
+        public String message = "";
+        public int blankLines = 2;
+
+        public void printMessage(Telemetry telemetry) {
             if (!message.isEmpty() && blankLines >= 0)
                 telemetry.addLine("\n".repeat(blankLines) + message.replace("\\n", "\n"));
         }
@@ -54,8 +58,9 @@ public class TeamCode {
 //#if flavor != competition
         @Configurable
 //#endif
-        private static class MotorRpmConfig {
-            public static Map<String, Motor.GoBILDA> motorRpmMap = new HashMap<>(Map.of(
+        @UtilityClass
+        private class MotorRpmConfig {
+            public Map<String, Motor.GoBILDA> motorRpmMap = new HashMap<>(Map.of(
                     "fld", Motor.GoBILDA.RPM_312,
                     "frd", Motor.GoBILDA.RPM_312,
                     "bld", Motor.GoBILDA.RPM_312,

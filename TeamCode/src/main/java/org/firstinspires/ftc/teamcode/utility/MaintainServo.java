@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.utility;
 
 //#if flavor != competition
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.USE_PANELS_GAMEPAD;
+import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.*;
 import com.bylazar.gamepad.PanelsGamepad;
 import com.bylazar.telemetry.PanelsTelemetry;
 import org.firstinspires.ftc.teamcode.config.DualTelemetry;
