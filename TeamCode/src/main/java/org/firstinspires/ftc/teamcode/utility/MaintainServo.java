@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.utility;
 
 //#if flavor != competition
 import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.*;
+import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.gamepad.PanelsGamepad;
 import com.bylazar.telemetry.PanelsTelemetry;
 import org.firstinspires.ftc.teamcode.config.DualTelemetry;
@@ -17,10 +18,18 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import com.seattlesolvers.solverslib.gamepad.ToggleButtonReader;
 
-@Utility(name = "Maintain Servo", description = "Holds the servos named '" + MaintainServo.ID1 + "' and '" + MaintainServo.ID2 + "' at an angle")
+import lombok.experimental.UtilityClass;
+
+@Utility(name = "Maintain Servo", description = "Holds the provided servos at an angle")
 public class MaintainServo extends OpMode {
-    public static final String ID1 = "gate1";
-    public static final String ID2 = "gate2";
+//#if flavor != competition
+    @Configurable
+//#endif
+    @UtilityClass
+    private class ServoTestPanels {
+        public String ID1 = "gate1";
+        public String ID2 = "gate2";
+    }
 
     private ServoImplEx gate1;
     private ServoImplEx gate2;
@@ -37,14 +46,17 @@ public class MaintainServo extends OpMode {
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
-        gate1 = hardwareMap.get(ServoImplEx.class, ID1);
-        gate2 = hardwareMap.get(ServoImplEx.class, ID2);
+        gate1 = hardwareMap.get(ServoImplEx.class, ServoTestPanels.ID1);
+        gate2 = hardwareMap.get(ServoImplEx.class, ServoTestPanels.ID2);
         gate1.setDirection(Servo.Direction.REVERSE);
         gate2.setDirection(Servo.Direction.FORWARD);
         gate1.setPwmRange(new PwmControl.PwmRange(500, 2500));
         gate2.setPwmRange(new PwmControl.PwmRange(500, 2500));
         gate1.setPwmEnable();
         gate2.setPwmEnable();
+
+        telemetry.addData("Name (1)", gate1.getDeviceName());
+        telemetry.addData("Name (2)", gate2.getDeviceName());
 
 //#if flavor != competition
         if (USE_PANELS_GAMEPAD) {
@@ -96,9 +108,9 @@ public class MaintainServo extends OpMode {
         telemetry.addData("Angle", pos);
     }
 
-    @Override
-    public void stop() {
-        gate1.setPwmDisable();
-        gate2.setPwmDisable();
-    }
+//    @Override
+//    public void stop() {
+//        gate1.setPwmDisable();
+//        gate2.setPwmDisable();
+//    }
 }
