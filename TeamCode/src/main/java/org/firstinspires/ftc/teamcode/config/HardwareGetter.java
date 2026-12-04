@@ -54,7 +54,7 @@ public record HardwareGetter(
                 telemetry.addData("Motor not in RPM map", name);
                 telemetry.update();
             }
-            Log.w(TeamCode.class.getSimpleName(), "Motor not in RPM map " + name.name);
+            Log.w(this.getClass().getSimpleName(), "Motor not in RPM map " + name.name);
             return Motor.GoBILDA.NONE;
         }
         return motor;

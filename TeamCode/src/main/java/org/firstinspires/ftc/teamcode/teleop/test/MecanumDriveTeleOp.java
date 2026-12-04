@@ -4,7 +4,7 @@ import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanel
 import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.*;
 
 //#if flavor != competition
-import static org.firstinspires.ftc.teamcode.config.TeamCode.MessageConfig.*;
+import static org.firstinspires.ftc.teamcode.config.MessageConfig.*;
 import com.bylazar.gamepad.GamepadManager;
 import com.bylazar.gamepad.PanelsGamepad;
 import com.bylazar.telemetry.PanelsTelemetry;
