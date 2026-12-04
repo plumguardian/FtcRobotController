@@ -84,7 +84,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         val backLeftDrive = motors.backLeft();
         val backRightDrive = motors.backRight();
         // TODO: compare motor.getMotorType().getAchieveableMaxTicksPerSecond(); and gobildaType.getAchievableMaxTicksPerSecond();
-        telemetry.addLine(backRightDrive.motor.getMotorType().getAchieveableMaxTicksPerSecond() + " | " + hardwareGetter.getMotorRpm("brd").getAchievableMaxTicksPerSecond()); // FIXME: delete
+        telemetry.addLine(backRightDrive.motor.getMotorType().getAchieveableMaxTicksPerSecond() + " | " + hardwareGetter.getMotorRpm(DriveConfig.MotorName.BRD).getAchievableMaxTicksPerSecond()); // FIXME: delete
 
         if (useVelocityControl) {
             telemetry.addLine("Using velocity control");
@@ -141,7 +141,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         currentYaw = imu.getRobotYawPitchRollAngles().getYaw();
         targetYaw = 0.0;
 
-        launch = hardwareMap.get(DcMotorEx.class, "launch");
+        launch = hardwareMap.get(DcMotorEx.class, DriveConfig.MotorName.LAUNCH.name);
         launch.setDirection(DcMotorSimple.Direction.REVERSE);
         launch.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         launch.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -150,10 +150,10 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
 //#if flavor != competition
         telemetry.addData("RPM", launch.getMotorType().getMaxRPM());
         telemetry.addData("ticks/second", launchTicks);
-        telemetry.addData("SolversLib ticks/second", hardwareGetter.getMotorRpm("launch").getAchievableMaxTicksPerSecond());
+        telemetry.addData("SolversLib ticks/second", hardwareGetter.getMotorRpm(DriveConfig.MotorName.LAUNCH).getAchievableMaxTicksPerSecond());
 //#endif
 
-        intake = hardwareGetter.getMotor("intake");
+        intake = hardwareGetter.getMotor(DriveConfig.MotorName.INTAKE);
 
 //#if flavor != competition
         if (USE_PANELS_GAMEPAD) {
