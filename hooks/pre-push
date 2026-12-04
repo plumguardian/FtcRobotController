@@ -1,0 +1,11 @@
+#!/bin/sh
+
+echo "Testing Gradle build before push..."
+
+if ! ./gradlew build; then
+	echo "Gradle build failed; push aborted"
+	exit 1
+fi
+
+echo "Gradle build passed"
+exit 0
