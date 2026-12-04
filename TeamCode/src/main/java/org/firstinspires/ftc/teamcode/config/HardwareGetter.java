@@ -29,6 +29,7 @@ import org.jetbrains.annotations.Contract;
 import lombok.Builder;
 import lombok.val;
 
+@SuppressWarnings("unused")
 public record HardwareGetter(
         HardwareMap hardwareMap,
         @Nullable Telemetry telemetry,
