@@ -31,7 +31,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.config.Constants;
 import org.firstinspires.ftc.teamcode.config.HardwareGetter;
-import org.firstinspires.ftc.teamcode.config.TeamCode;
+import org.firstinspires.ftc.teamcode.config.camera.CameraOpMode;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
@@ -117,7 +117,7 @@ public class GoToApril extends OpMode {
         field.setOffsets(GoToAprilTestConfig.fieldType.field);
         field.update();
 
-        PanelsCameraStream.INSTANCE.startStream(visionPortal, TeamCode.CAMERA_FPS);
+        PanelsCameraStream.INSTANCE.startStream(visionPortal, CameraOpMode.CameraTestConfig.fps);
 //#endif
 
         moving = false;

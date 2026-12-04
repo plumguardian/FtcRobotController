@@ -6,7 +6,7 @@ import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPan
 import androidx.annotation.NonNull;
 
 //#if flavor != competition
-import static org.firstinspires.ftc.teamcode.config.TeamCode.MessageConfig.*;
+import static org.firstinspires.ftc.teamcode.config.MessageConfig.*;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import com.bylazar.gamepad.GamepadManager;
 import com.bylazar.gamepad.PanelsGamepad;

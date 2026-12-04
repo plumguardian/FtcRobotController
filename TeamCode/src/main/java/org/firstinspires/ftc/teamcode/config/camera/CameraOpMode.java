@@ -12,7 +12,6 @@ import androidx.annotation.NonNull;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.config.HardwareGetter;
-import org.firstinspires.ftc.teamcode.config.TeamCode;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
@@ -42,9 +41,11 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
     @Configurable
 //#endif
     @UtilityClass
-    private class CameraTestConfig {
+    public class CameraTestConfig {
         public AprilTagProcessor.PoseSolver poseSolver = AprilTagProcessor.PoseSolver.OPENCV_SQPNP;
         public float decimation = 1.5F;
+        /** The fps for the camera (Logitech C270 HD Webcam) */
+        public int fps = 30;
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -73,7 +74,7 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
     @Override
     public void start() {
 //#if flavor != competition
-        PanelsCameraStream.INSTANCE.startStream(visionPortal, TeamCode.CAMERA_FPS);
+        PanelsCameraStream.INSTANCE.startStream(visionPortal, CameraTestConfig.fps);
 //#endif
         visionPortal = null;
     }
