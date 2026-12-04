@@ -114,7 +114,7 @@ public class Drive extends OpMode {
 
         imu = hardwareGetter.getIMU();
 
-        launch = hardwareMap.get(DcMotorEx.class, "launch");
+        launch = hardwareMap.get(DcMotorEx.class, DriveConfig.MotorName.LAUNCH.name);
         launch.setDirection(DcMotorSimple.Direction.REVERSE);
         launch.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         launch.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
