@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 @AllArgsConstructor
-@SuppressWarnings({"ConstantValue", "unused"})
+@SuppressWarnings({"unused"})
 public class DualTelemetry implements Telemetry {
     @Getter
     private final Telemetry telemetry;

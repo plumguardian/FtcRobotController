@@ -12,6 +12,7 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor;
 
 import org.firstinspires.ftc.teamcode.config.TeamCode;
 
+import lombok.experimental.UtilityClass;
 import lombok.val;
 
 public abstract class AbstractMove extends OpMode {
@@ -20,8 +21,9 @@ public abstract class AbstractMove extends OpMode {
 //#if flavor != competition
     @Configurable
 //#endif
-    public static class MoveToEndPanels {
-        public static double movePower = 0.5;
+    @UtilityClass
+    public class MoveToEndPanels {
+        public double movePower = 0.5;
     }
 
     @Override

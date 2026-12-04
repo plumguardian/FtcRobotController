@@ -11,6 +11,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
+import lombok.experimental.UtilityClass;
+
 @Utility(name = "Motor Test", description = "Moves the motor named '" + MotorTest.ID + '\'')
 public class MotorTest extends LinearOpMode {
     public static final String ID = "testMotor";
@@ -18,8 +20,9 @@ public class MotorTest extends LinearOpMode {
 //#if flavor != competition
     @Configurable
 //#endif
-    private static class MotorTestPanels {
-        public static double speed = 0.4;
+    @UtilityClass
+    private class MotorTestPanels {
+        public double speed = 0.4;
     }
 
     @Override

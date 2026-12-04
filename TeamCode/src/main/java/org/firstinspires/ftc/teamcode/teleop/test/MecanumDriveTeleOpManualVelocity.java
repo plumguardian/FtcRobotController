@@ -1,13 +1,10 @@
 package org.firstinspires.ftc.teamcode.teleop.test;
 
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.MOTORS_ACTIVE;
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.enableHardwareEncoders;
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.useMotorExVelo;
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.useVelocityControl;
+import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.*;
+import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.*;
 
 //#if flavor != competition
-import static org.firstinspires.ftc.teamcode.config.TeamCode.MessageConfig.printMessage;
-import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.USE_PANELS_GAMEPAD;
+import static org.firstinspires.ftc.teamcode.config.TeamCode.MessageConfig.*;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import com.bylazar.gamepad.GamepadManager;
 import com.bylazar.gamepad.PanelsGamepad;

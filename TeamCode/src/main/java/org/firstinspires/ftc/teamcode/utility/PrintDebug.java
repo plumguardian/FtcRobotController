@@ -17,16 +17,19 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.config.TeamCode;
 
+import lombok.experimental.UtilityClass;
+
 @Utility(name = "Print Debug", description = "Logs various info about the robot")
 public class PrintDebug extends LinearOpMode {
 //#if flavor != competition
     @Configurable
 //#endif
-    protected static class PrintDebugTest {
-        public static String saved = "<font color='#e37c07'>";
-        public static String detected = "<font color='#09e087'>";
-        public static String calculated = "<font color='#451fed'>";
-        public static String end = "</font>";
+    @UtilityClass
+    protected class PrintDebugTest {
+        public String saved = "<font color='#e37c07'>";
+        public String detected = "<font color='#09e087'>";
+        public String calculated = "<font color='#451fed'>";
+        public String end = "</font>";
     }
 
     @Override

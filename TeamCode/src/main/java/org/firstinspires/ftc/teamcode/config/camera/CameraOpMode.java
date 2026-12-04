@@ -22,6 +22,7 @@ import java.util.function.Function;
 
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.UtilityClass;
 import lombok.val;
 
 @RequiredArgsConstructor(access = AccessLevel.PROTECTED)
@@ -39,11 +40,13 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
 //#if flavor != competition
     @Configurable
 //#endif
-    private static class CameraTestConfig {
-        public static AprilTagProcessor.PoseSolver poseSolver = AprilTagProcessor.PoseSolver.OPENCV_SQPNP;
-        public static float decimation = 1.5F;
+    @UtilityClass
+    private class CameraTestConfig {
+        public AprilTagProcessor.PoseSolver poseSolver = AprilTagProcessor.PoseSolver.OPENCV_SQPNP;
+        public float decimation = 1.5F;
     }
 
+    @SuppressWarnings("UnusedReturnValue")
     protected TeamCode.HardwareGetter initHardware() {
 //#if flavor != competition
         telemetry = new DualTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry());

@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import lombok.experimental.UtilityClass;
 import lombok.val;
 
 @Deprecated
@@ -37,8 +38,9 @@ public class PoseSolverTest extends FieldCameraOpMode<MultiSolverAprilTagProcess
 //#if flavor != competition
     @Configurable
 //#endif
-    static class PoseSolverTestSettings {
-        public static Map<AprilTagProcessor.PoseSolver, String> colorMap = new HashMap<>(Map.of(
+    @UtilityClass
+    class PoseSolverTestSettings {
+        public Map<AprilTagProcessor.PoseSolver, String> colorMap = new HashMap<>(Map.of(
                 AprilTagProcessor.PoseSolver.APRILTAG_BUILTIN,      "#FF453A",
                 AprilTagProcessor.PoseSolver.OPENCV_ITERATIVE,      "#FF9F0A",
                 AprilTagProcessor.PoseSolver.OPENCV_SOLVEPNP_EPNP,  "#FFD60A",
