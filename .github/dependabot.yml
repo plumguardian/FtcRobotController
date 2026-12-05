@@ -30,6 +30,11 @@ updates:
       - bylazar-maven
       - r8-releases
       - jitpack
+    groups:
+      kotlin-plugins:
+        patterns:
+          - "org.jetbrains.kotlin.plugin.lombok"
+          - "org.jetbrains.kotlin.android"
     ignore:
       - dependency-name: "com.android.tools:r8"
         versions: [">=9.2.0"]

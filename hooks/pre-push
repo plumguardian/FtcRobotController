@@ -1,0 +1,20 @@
+#!/bin/sh
+
+echo "Testing Gradle build before push..."
+
+# Set with: git config --local hooks.javaHome "/path/to/jdk"
+# /path/to/jdk is the jdk root dir; bin should be inside it
+JAVA_HOME_LOCAL=$(git config --get hooks.javaHome 2>/dev/null)
+if [ -n "$JAVA_HOME_LOCAL" ]; then
+  export JAVA_HOME="$JAVA_HOME_LOCAL"
+  export PATH="$JAVA_HOME/bin:$PATH"
+  echo "Using JAVA_HOME=$JAVA_HOME_LOCAL"
+fi
+
+if ! ./gradlew build; then
+	echo "Gradle build failed; push aborted"
+	exit 1
+fi
+
+echo "Gradle build passed"
+exit 0
