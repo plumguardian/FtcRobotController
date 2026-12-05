@@ -43,6 +43,7 @@ android {
     productFlavors {
         normal {
             dimension "location"
+            isDefault = true
         }
         competition {
             dimension "location"
