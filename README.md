@@ -1,3 +1,4 @@
+test
 # Run `setup.sh`
 
 ## NOTICE
