@@ -19,6 +19,7 @@ import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.config.mecanumdrive.MotorExVelo;
+import org.firstinspires.ftc.teamcode.config.warnings.Warnings;
 import org.firstinspires.ftc.teamcode.vision.MultiSolverAprilTagProcessorBuilder;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
@@ -35,6 +36,8 @@ public record HardwareGetter(
         @Nullable Telemetry telemetry,
         boolean useMotorExVelo
 ) {
+    public static final String TAG = HardwareGetter.class.getSimpleName();
+
     public HardwareGetter(final HardwareMap hardwareMap) {
         this(hardwareMap, null);
     }
@@ -49,14 +52,22 @@ public record HardwareGetter(
 
     public Motor.GoBILDA getMotorRpm(final DriveConfig.MotorName name) {
         final Motor.GoBILDA motor = DriveConfig.MotorConfig.motorRpmMap.get(name);
+
+        val prefix = "Motor not in RPM map";
+        val error = prefix + ": " + name.name;
+
         if (motor == null) {
             if (telemetry != null) {
-                telemetry.addData("Motor not in RPM map", name);
+                telemetry.addData(prefix, name);
                 telemetry.update();
             }
-            Log.w(this.getClass().getSimpleName(), "Motor not in RPM map " + name.name);
+            Log.w(TAG, error);
+            Warnings.MOTOR_RPM.addWarning(error);
+
             return Motor.GoBILDA.NONE;
         }
+
+        Warnings.MOTOR_RPM.removeWarning(error);
         return motor;
     }
 
@@ -84,9 +95,16 @@ public record HardwareGetter(
                 )
         );
 
-        if (!imu.initialize(new IMU.Parameters(orientationOnRobot)) && telemetry != null) {
-            telemetry.addLine("IMU failed to init");
-            telemetry.update();
+        if (!imu.initialize(new IMU.Parameters(orientationOnRobot))) {
+            val error = "IMU failed to init";
+            if (telemetry != null) {
+                telemetry.addLine(error);
+                telemetry.update();
+            }
+            Log.w(TAG, error);
+            Warnings.IMU.setGlobalWarning(error);
+        } else {
+            Warnings.IMU.clearGlobalWarning();
         }
 
         return imu;
