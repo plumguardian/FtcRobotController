@@ -5,8 +5,11 @@ import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPan
 
 import androidx.annotation.NonNull;
 
-//#if flavor != competition
+//#if type != release
 import static org.firstinspires.ftc.teamcode.config.MessageConfig.*;
+//#endif
+
+//#if flavor != competition
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.gamepad.PanelsGamepad;
 import com.bylazar.telemetry.PanelsTelemetry;
@@ -199,7 +202,9 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
             telemetry.addLine("IMU reset (panels)");
             imu.resetYaw();
         }
+//#endif
 
+//#if type != release
         printMessage(telemetry);
 //#endif
 
@@ -245,24 +250,20 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
                     : error * CameraAimPanels.Kp;
 
             mecanumDrive.driveRobotCentric(
-                    0,
-                    0,
+                    0, 0,
                     turnValue,
                     gamepad.getButton(GamepadKeys.Button.RIGHT_BUMPER)
             );
         } else if (gamepad.getButton(GamepadKeys.Button.LEFT_BUMPER)) {
             mecanumDrive.driveRobotCentric(
-                    gamepad.getLeftX(),
-                    gamepad.getLeftY(),
+                    gamepad.getLeftX(), gamepad.getLeftY(),
                     gamepad.getRightX(),
                     gamepad.getButton(GamepadKeys.Button.RIGHT_BUMPER)
             );
         } else {
             mecanumDrive.driveFieldCentric(
-                    gamepad.getLeftX(),
-                    gamepad.getLeftY(),
-                    gamepad.getRightX(),
-                    currentYaw,
+                    gamepad.getLeftX(), gamepad.getLeftY(),
+                    gamepad.getRightX(), currentYaw,
                     gamepad.getButton(GamepadKeys.Button.RIGHT_BUMPER)
             );
         }
