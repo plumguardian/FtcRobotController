@@ -48,7 +48,8 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
         public int fps = 30;
     }
 
-    protected HardwareGetter initHardware() {
+    @NonNull
+    protected final HardwareGetter initHardware() {
 //#if flavor != competition
         telemetry = new DualTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry());
 //#endif

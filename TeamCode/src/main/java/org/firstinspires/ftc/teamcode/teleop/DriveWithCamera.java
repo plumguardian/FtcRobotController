@@ -89,8 +89,11 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         val frontRightDrive = motors.frontRight();
         val backLeftDrive = motors.backLeft();
         val backRightDrive = motors.backRight();
+
+//#if type != release
         // TODO: compare motor.getMotorType().getAchieveableMaxTicksPerSecond(); and gobildaType.getAchievableMaxTicksPerSecond();
         telemetry.addLine(backRightDrive.motor.getMotorType().getAchieveableMaxTicksPerSecond() + " | " + hardwareGetter.getMotorRpm(DriveConfig.MotorName.BRD).getAchievableMaxTicksPerSecond()); // TODO: delete
+//#endif
 
         if (useVelocityControl) {
             telemetry.addLine("Using velocity control");
@@ -246,11 +249,11 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
             val error = Math.IEEEremainder(currentYaw - targetYaw, 360.0);
 
             val turnValue = Math.abs(error) < CameraAimPanels.turnDeadband
-                    ? 0
+                    ? 0.0
                     : error * CameraAimPanels.Kp;
 
             mecanumDrive.driveRobotCentric(
-                    0, 0,
+                    0.0, 0.0,
                     turnValue,
                     gamepad.getButton(GamepadKeys.Button.RIGHT_BUMPER)
             );
