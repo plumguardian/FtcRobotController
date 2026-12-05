@@ -51,7 +51,7 @@ public class DriveConfig {
                 MotorName.FRD, DcMotorSimple.Direction.FORWARD,
                 MotorName.BLD, DcMotorSimple.Direction.REVERSE,
                 MotorName.BRD, DcMotorSimple.Direction.FORWARD,
-                MotorName.LAUNCH, DcMotorSimple.Direction.REVERSE,
+                MotorName.LAUNCH, DcMotorSimple.Direction.FORWARD,
                 MotorName.INTAKE, DcMotorSimple.Direction.FORWARD
         ));
 
@@ -71,9 +71,13 @@ public class DriveConfig {
     @UtilityClass
     public class LaunchPanels {
         public double INTAKE_LOAD = 0.5;
-        public double INTAKE_PUSH = -0.5;
+        public double INTAKE_EJECT = -0.4;
         public double LAUNCH_FIRE = 0.7;
         public double LAUNCH_SUCK = -0.4;
+        public double ARM_LOAD = 65.0;
+        public double ARM_NEUTRAL = 120.0;
+        public double ARM_FIRE = 152.0;
+        public int INTAKE_DECAY = 10;
     }
 
 //#if flavor != competition

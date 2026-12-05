@@ -21,13 +21,14 @@ import org.firstinspires.ftc.teamcode.config.camera.CameraOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.PwmControl;
 import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
+import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.config.DriveConfig;
@@ -43,12 +44,14 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
     private DcMotorEx launch;
     private double launchTicks;
     private MotorEx intake;
+    private ServoEx arm;
     private GamepadEx gamepad;
 //#if flavor != competition
     private TelemetryManager.TelemetryWrapper panelsTelemetry;
 //#endif
     private double currentYaw;
     private double targetYaw;
+    private int continueIntake;
 
 //#if flavor != competition
     @Configurable
@@ -142,7 +145,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         targetYaw = 0.0;
 
         launch = hardwareMap.get(DcMotorEx.class, DriveConfig.MotorName.LAUNCH.name);
-        launch.setDirection(DcMotorSimple.Direction.REVERSE);
+        launch.setDirection(DriveConfig.MotorConfig.motorDirMap.get(DriveConfig.MotorName.LAUNCH));
         launch.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         launch.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         launch.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -154,6 +157,11 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
 //#endif
 
         intake = hardwareGetter.getMotor(DriveConfig.MotorName.INTAKE);
+        continueIntake = 0;
+
+        arm = new ServoEx(hardwareMap, "arm", 300.0)
+                .setInverted(false)
+                .setPwm(new PwmControl.PwmRange(500.0, 2500.0));
 
 //#if flavor != competition
         if (USE_PANELS_GAMEPAD) {
@@ -214,10 +222,11 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         telemetry.addLine("Right joystick turns the robot");
         telemetry.addLine("Dpad up/down changes launch speed by .1");
         telemetry.addLine("Dpad left/right changes launch speed by .01");
-        telemetry.addLine("Press CROSS to shoot");
-        telemetry.addLine("Press SQUARE to suck");
-        telemetry.addLine("Press TRIANGLE to push");
-        telemetry.addLine("Press CIRCLE to load");
+        telemetry.addLine("Press CROSS to shoot (launch)");
+        telemetry.addLine("Press SQUARE to suck (launch)");
+        telemetry.addLine("Press TRIANGLE to push (arm)");
+        telemetry.addLine("Press CIRCLE to load (intake & arm)");
+        telemetry.addLine("Press PS to eject (intake & arm)");
         telemetry.addData("Target", CameraAimPanels.target);
 
 //#if flavor != competition
@@ -284,13 +293,29 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         panelsTelemetry.addData("Launch velo", launch.getVelocity());
 //#endif
 
-        if (gamepad.getButton(GamepadKeys.Button.CIRCLE))
+        final boolean circle = gamepad.getButton(GamepadKeys.Button.CIRCLE);
+        if (circle)
+            continueIntake = DriveConfig.LaunchPanels.INTAKE_DECAY;
+        else
+            continueIntake--;
+
+        final boolean ps = gamepad.getButton(GamepadKeys.Button.PS);
+        if (circle || continueIntake > 0)
             speed = DriveConfig.LaunchPanels.INTAKE_LOAD;
-        else if (gamepad.getButton(GamepadKeys.Button.TRIANGLE))
-            speed = DriveConfig.LaunchPanels.INTAKE_PUSH;
+        else if (ps)
+            speed = DriveConfig.LaunchPanels.INTAKE_EJECT;
         else
             speed = 0.0;
         intake.set(speed);
+
+        final double angle;
+        if (circle || ps)
+            angle = DriveConfig.LaunchPanels.ARM_LOAD;
+        else if (gamepad.getButton(GamepadKeys.Button.TRIANGLE))
+            angle = DriveConfig.LaunchPanels.ARM_FIRE;
+        else
+            angle = DriveConfig.LaunchPanels.ARM_NEUTRAL;
+        arm.set(angle);
     }
 
     @Override
