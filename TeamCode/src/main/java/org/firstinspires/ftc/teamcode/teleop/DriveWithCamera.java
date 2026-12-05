@@ -3,11 +3,11 @@ package org.firstinspires.ftc.teamcode.teleop;
 import static org.firstinspires.ftc.teamcode.config.DriveConfig.DriveConfigPanels.*;
 import static org.firstinspires.ftc.teamcode.config.DriveConfig.EncoderConfigPanels.*;
 
-import androidx.annotation.NonNull;
-
 //#if type != release
 import static org.firstinspires.ftc.teamcode.config.MessageConfig.*;
 //#endif
+
+import androidx.annotation.NonNull;
 
 //#if flavor != competition
 import com.bylazar.configurables.annotations.Configurable;
@@ -18,9 +18,7 @@ import org.firstinspires.ftc.teamcode.config.DualTelemetry;
 import org.firstinspires.ftc.teamcode.config.mecanumdrive.MecanumDrivePanels;
 //#endif
 
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import com.qualcomm.hardware.lynx.LynxModule;
-import org.firstinspires.ftc.teamcode.config.camera.CameraOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -34,7 +32,9 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.config.DriveConfig;
+import org.firstinspires.ftc.teamcode.config.camera.CameraOpMode;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
@@ -90,7 +90,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         val backLeftDrive = motors.backLeft();
         val backRightDrive = motors.backRight();
         // TODO: compare motor.getMotorType().getAchieveableMaxTicksPerSecond(); and gobildaType.getAchievableMaxTicksPerSecond();
-        telemetry.addLine(backRightDrive.motor.getMotorType().getAchieveableMaxTicksPerSecond() + " | " + hardwareGetter.getMotorRpm(DriveConfig.MotorName.BRD).getAchievableMaxTicksPerSecond()); // FIXME: delete
+        telemetry.addLine(backRightDrive.motor.getMotorType().getAchieveableMaxTicksPerSecond() + " | " + hardwareGetter.getMotorRpm(DriveConfig.MotorName.BRD).getAchievableMaxTicksPerSecond()); // TODO: delete
 
         if (useVelocityControl) {
             telemetry.addLine("Using velocity control");
@@ -321,7 +321,9 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
 
     @Override
     protected boolean processCluster(@NonNull AprilTagClusterDetection detection) {
-        if (detection.metadata == null || detection.metadata.name.charAt(0) != CameraAimPanels.target || Math.abs(detection.ftcPose.roll) >= 90)
+        if (detection.metadata == null
+                || detection.metadata.name.charAt(0) != CameraAimPanels.target
+                || Math.abs(detection.ftcPose.roll) >= 90.0)
             return false;
 
         targetYaw = currentYaw + detection.ftcPose.bearing;
