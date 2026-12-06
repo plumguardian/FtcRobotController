@@ -3,13 +3,23 @@ package org.firstinspires.ftc.teamcode.config.warnings;
 import androidx.annotation.Nullable;
 
 import java.util.LinkedHashSet;
-import java.util.SequencedSet;
 
-@SuppressWarnings("UnusedReturnValue")
+@SuppressWarnings({"UnusedReturnValue", "unused"})
 public final class WarningSet extends WarningBase {
     /** Protected by lock */
-    private final SequencedSet<String> warnings
-            = new LinkedHashSet<>(8);
+    private final LinkedHashSet<String> warnings;
+
+    public WarningSet(int initialCapacity, float loadFactor) {
+        warnings = new LinkedHashSet<>(initialCapacity, loadFactor);
+    }
+
+    public WarningSet(int initialCapacity) {
+        warnings = new LinkedHashSet<>(initialCapacity);
+    }
+
+    public WarningSet() {
+        warnings = new LinkedHashSet<>();
+    }
 
     @Nullable
     @Override
