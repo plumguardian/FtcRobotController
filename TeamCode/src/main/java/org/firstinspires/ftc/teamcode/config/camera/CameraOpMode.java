@@ -53,7 +53,7 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
 //#if flavor != competition
         telemetry = new DualTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry());
 //#endif
-        val hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
+        val hardwareGetter = new HardwareGetter(this);
         val vision = visionSupplier.apply(hardwareGetter);
         visionPortal = vision.visionPortal();
         try {

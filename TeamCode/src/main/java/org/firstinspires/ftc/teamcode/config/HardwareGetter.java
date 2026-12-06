@@ -8,6 +8,7 @@ import androidx.annotation.Nullable;
 
 import com.qualcomm.ftcrobotcontroller.BuildConfig;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -48,6 +49,14 @@ public record HardwareGetter(
 
     public HardwareGetter(final HardwareMap hardwareMap, boolean useMotorExVelo) {
         this(hardwareMap, null, useMotorExVelo);
+    }
+
+    public HardwareGetter(@NonNull final OpMode opMode) {
+        this(opMode.hardwareMap, opMode.telemetry);
+    }
+
+    public HardwareGetter(@NonNull final OpMode opMode, boolean useMotorExVelo) {
+        this(opMode.hardwareMap, opMode.telemetry, useMotorExVelo);
     }
 
     public Motor.GoBILDA getMotorRpm(final DriveConfig.MotorName name) {

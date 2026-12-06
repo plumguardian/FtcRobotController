@@ -98,7 +98,7 @@ public class GoToApril extends OpMode {
 //#endif
         Scheduler.reset();
 
-        val hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
+        val hardwareGetter = new HardwareGetter(this);
         val vision = hardwareGetter.visionBuilder().get();
 
         final VisionPortal visionPortal = vision.visionPortal();

@@ -38,7 +38,7 @@ public class PrintDebug extends LinearOpMode {
 //#if flavor != competition
         telemetry = new DualTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry());
 //#endif
-        final HardwareGetter hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
+        final HardwareGetter hardwareGetter = new HardwareGetter(this);
         final Motor.GoBILDA hardwareFld = hardwareGetter.getMotorRpm(DriveConfig.MotorName.FLD);
         final MotorConfigurationType fld = hardwareMap.get(DcMotor.class, DriveConfig.MotorName.FLD.name).getMotorType();
         final double cpr = fld.getTicksPerRev();

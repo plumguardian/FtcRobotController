@@ -31,7 +31,7 @@ public abstract class AbstractMove extends OpMode {
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
-        val hardwareGetter = new HardwareGetter(hardwareMap, telemetry);
+        val hardwareGetter = new HardwareGetter(this);
         val motors = hardwareGetter.getMotors();
         val frontLeftDrive = motors.frontLeft();
         val frontRightDrive = motors.frontRight();

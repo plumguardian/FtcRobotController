@@ -9,6 +9,9 @@ public class MoveRight extends AbstractMove {
     @Override
     public void loop() {
         // TODO: Motors may be continuous, maybe just set and leave it
-        mecanumDrive.driveRobotCentric(MoveLeft.MoveToEndPanels.movePower, MoveLeft.MoveToEndPanels.movePower, 0);
+        mecanumDrive.driveRobotCentric(
+                MoveLeft.MoveToEndPanels.movePower, MoveLeft.MoveToEndPanels.movePower,
+                0.0
+        );
     }
 }
