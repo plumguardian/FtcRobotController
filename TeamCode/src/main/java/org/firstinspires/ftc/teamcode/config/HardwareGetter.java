@@ -19,6 +19,8 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
+import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.config.mecanumdrive.MotorExVelo;
 import org.firstinspires.ftc.teamcode.config.warnings.Warnings;
 import org.firstinspires.ftc.teamcode.vision.MultiSolverAprilTagProcessorBuilder;
@@ -136,7 +138,18 @@ public record HardwareGetter(
                 .setDrawCubeProjection(BuildConfig.DEBUG)
                 .setDrawTagID(BuildConfig.DEBUG)
                 .setDrawTagOutline(BuildConfig.DEBUG)
-//                    .setCameraPose()
+                .setCameraPose( // TODO: tune
+                        new Position(
+                                DistanceUnit.MM,
+                                165.0, 0.0, 0.0,
+                                0L
+                        ),
+                        new YawPitchRollAngles(
+                                AngleUnit.DEGREES,
+                                0.0, 44.0, 0.0,
+                                0L
+                        )
+                )
                 .setOutputUnits(DistanceUnit.INCH, angleUnit)
                 .build();
 
