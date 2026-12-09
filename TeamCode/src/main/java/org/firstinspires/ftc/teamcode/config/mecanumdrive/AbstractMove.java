@@ -5,11 +5,13 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
 //#endif
 
+import com.qualcomm.robotcore.hardware.IMU;
 import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.seattlesolvers.solverslib.hardware.motors.Motor;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.config.DualTelemetry;
 import org.firstinspires.ftc.teamcode.config.HardwareGetter;
 
 import lombok.experimental.UtilityClass;
@@ -17,6 +19,7 @@ import lombok.val;
 
 public abstract class AbstractMove extends OpMode {
     protected MecanumDrive mecanumDrive;
+    protected IMU imu;
 
 //#if flavor != competition
     @Configurable
@@ -28,26 +31,42 @@ public abstract class AbstractMove extends OpMode {
 
     @Override
     public void init() {
+//#if flavor != competition
+        telemetry = new DualTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry());
+//#endif
+
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
         val hardwareGetter = new HardwareGetter(this);
         val motors = hardwareGetter.getMotors();
-        val frontLeftDrive = motors.frontLeft();
-        val frontRightDrive = motors.frontRight();
-        val backLeftDrive = motors.backLeft();
-        val backRightDrive = motors.backRight();
-        frontLeftDrive.setRunMode(Motor.RunMode.RawPower);
-        frontRightDrive.setRunMode(Motor.RunMode.RawPower);
-        backLeftDrive.setRunMode(Motor.RunMode.RawPower);
-        backRightDrive.setRunMode(Motor.RunMode.RawPower);
 
-        mecanumDrive =
-//#if flavor != competition
-                new MecanumDrivePanels(false, frontLeftDrive, frontRightDrive, backLeftDrive, backRightDrive, PanelsTelemetry.INSTANCE.getFtcTelemetry());
-//#else
-//$$                 new MecanumDrive(false, frontLeftDrive, frontRightDrive, backLeftDrive, backRightDrive);
-//#endif
+        mecanumDrive = new MecanumDrivePanels(
+                false,
+                motors.frontLeft(),
+                motors.frontRight(),
+                motors.backLeft(),
+                motors.backRight(),
+                telemetry
+        );
+
+        imu = hardwareGetter.getIMU();
+        imu.resetYaw();
+    }
+
+    protected void log() {
+        telemetry.addData("Yaw",
+                imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
+    }
+
+    @Override
+    public void init_loop() {
+        log();
+    }
+
+    @Override
+    public void loop() {
+        log();
     }
 
     @Override

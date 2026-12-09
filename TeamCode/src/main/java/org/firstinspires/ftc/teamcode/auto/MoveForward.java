@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.config.mecanumdrive.AbstractMove;
 public class MoveForward extends AbstractMove {
     @Override
     public void loop() {
+        super.loop();
         // TODO: Motors may be continuous, maybe just set and leave it
         mecanumDrive.driveRobotCentric(
                 0.0, MoveLeft.MoveToEndPanels.movePower,

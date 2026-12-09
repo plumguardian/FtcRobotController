@@ -148,6 +148,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
 
         imu = hardwareGetter.getIMU();
         currentYaw = imu.getRobotYawPitchRollAngles().getYaw();
+        telemetry.addData("Yaw", currentYaw);
         targetYaw = 0.0;
 
         launch = hardwareMap.get(DcMotorEx.class, DriveConfig.MotorName.LAUNCH.name);
