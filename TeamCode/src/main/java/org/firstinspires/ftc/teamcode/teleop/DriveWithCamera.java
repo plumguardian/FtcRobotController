@@ -14,11 +14,9 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.gamepad.PanelsGamepad;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
-import org.firstinspires.ftc.teamcode.config.DualTelemetry;
 import org.firstinspires.ftc.teamcode.config.mecanumdrive.MecanumDrivePanels;
 //#endif
 
-import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -38,6 +36,7 @@ import org.firstinspires.ftc.teamcode.config.camera.CameraOpMode;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
+import lombok.experimental.UtilityClass;
 import lombok.val;
 
 @TeleOp(name = "Drive (Camera)", group = "TeleOp")
@@ -59,10 +58,14 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
 //#if flavor != competition
     @Configurable
 //#endif
-    private static class CameraAimPanels {
-        public static double Kp = 0.04;
-        public static double turnDeadband = 1.0;
-        public static char target = 'B';
+    @UtilityClass
+    public class CameraAimPanels {
+        // TODO: tune
+        public double Kp = 0.04;
+        public double Kd = 0.04;
+        public double turnDeadband = 1.0;
+        public double velocityDeadband = 5.0;
+        public char target = 'B';
     }
 
     public DriveWithCamera() {
@@ -77,11 +80,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
     public void init() {
 //#if flavor != competition
         panelsTelemetry = PanelsTelemetry.INSTANCE.getFtcTelemetry();
-        telemetry = new DualTelemetry(telemetry, panelsTelemetry);
 //#endif
-
-        for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
-            hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
         val hardwareGetter = super.initHardware();
         val motors = hardwareGetter.getMotors();
@@ -147,7 +146,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
 //#endif
 
         imu = hardwareGetter.getIMU();
-        currentYaw = imu.getRobotYawPitchRollAngles().getYaw();
+        currentYaw = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
         targetYaw = 0.0;
 
         launch = hardwareMap.get(DcMotorEx.class, DriveConfig.MotorName.LAUNCH.name);
@@ -246,11 +245,13 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         if (!MOTORS_ACTIVE) {
             mecanumDrive.stop();
         } else if (gamepad.getButton(GamepadKeys.Button.TOUCHPAD)) {
+            val yawRate = imu.getRobotAngularVelocity(AngleUnit.DEGREES).zRotationRate;
             val error = Math.IEEEremainder(currentYaw - targetYaw, 360.0);
 
-            val turnValue = Math.abs(error) < CameraAimPanels.turnDeadband
+            val turnValue = (Math.abs(error) < CameraAimPanels.turnDeadband
+                    && Math.abs(yawRate) < CameraAimPanels.velocityDeadband)
                     ? 0.0
-                    : error * CameraAimPanels.Kp;
+                    : error * CameraAimPanels.Kp - yawRate * CameraAimPanels.Kd;
 
             mecanumDrive.driveRobotCentric(
                     0.0, 0.0,
