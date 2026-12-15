@@ -74,7 +74,6 @@ public class MaintainServos extends OpMode {
         telemetry.addLine("Use DPAD left/right to change the angle by 10 degrees");
         telemetry.addLine("Use DPAD up/down to change the angle by 1 degree");
         telemetry.addLine("Press the X/A to halt the servos");
-        telemetry.update();
     }
 
     @Override

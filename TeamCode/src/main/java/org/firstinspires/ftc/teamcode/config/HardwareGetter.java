@@ -66,10 +66,8 @@ public record HardwareGetter(
         val error = prefix + ": " + name.name;
 
         if (motor == null) {
-            if (telemetry != null) {
+            if (telemetry != null)
                 telemetry.addData(prefix, name);
-                telemetry.update();
-            }
             Log.w(TAG, error);
             Warnings.MOTOR_RPM.addWarning(error);
 
@@ -106,10 +104,8 @@ public record HardwareGetter(
 
         if (!imu.initialize(new IMU.Parameters(orientationOnRobot))) {
             val error = "IMU failed to init";
-            if (telemetry != null) {
+            if (telemetry != null)
                 telemetry.addLine(error);
-                telemetry.update();
-            }
             Log.w(TAG, error);
             Warnings.IMU.setGlobalWarning(error);
         } else {

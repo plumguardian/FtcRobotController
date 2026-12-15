@@ -43,7 +43,6 @@ public class MotorTest extends OpMode {
         motor.setRunMode(Motor.RunMode.RawPower);
 
         telemetry.addData("Name", motor.motor.getDeviceName());
-        telemetry.update();
     }
 
     @Override
@@ -52,7 +51,6 @@ public class MotorTest extends OpMode {
         telemetry.addData("Corrected Velocity", motor.encoder.getCorrectedVelocity());
         telemetry.addData("Raw Velocity", motor.encoder.getRawVelocity());
         telemetry.addData("Internal Velocity", motor.getVelocity());
-        telemetry.update();
         motor.set(MotorTestPanels.speed);
     }
 }

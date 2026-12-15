@@ -60,7 +60,6 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
             hardwareGetter.waitForVision(visionPortal);
         } catch (InterruptedException e) {
             telemetry.addData("Wait for vision was interrupted", e.getMessage());
-            telemetry.update();
         }
         aprilTagProcessor = vision.aprilTagProcessor();
         return hardwareGetter;

@@ -39,7 +39,6 @@ public class CRServoTest extends OpMode {
         servo = new CRServoEx(hardwareMap, CRServoTestPanels.ID);
 
         telemetry.addData("Name", servo.getServo().getDeviceName());
-        telemetry.update();
     }
 
     @Override

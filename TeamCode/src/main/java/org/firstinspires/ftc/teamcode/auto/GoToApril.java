@@ -132,7 +132,6 @@ public class GoToApril extends OpMode {
 //#if flavor != competition
             field.update();
 //#endif
-            telemetry.update();
             return;
         }
 
@@ -161,7 +160,6 @@ public class GoToApril extends OpMode {
 //#if flavor != competition
         field.update();
 //#endif
-        telemetry.update();
     }
 
     @Override
@@ -182,10 +180,8 @@ public class GoToApril extends OpMode {
                     if (detection.metadata != null)
                         detections.add(detection);  // FIXME: this accepts all tag IDs
 
-        if (detections.size() < GoToAprilTestConfig.stopCount) {
-            telemetry.update();
+        if (detections.size() < GoToAprilTestConfig.stopCount)
             return;
-        }
 
         double roboposx = 0.0;
         double roboposy = 0.0;
@@ -237,8 +233,6 @@ public class GoToApril extends OpMode {
         Scheduler.schedule(follow(follower, path));
 
         moving = true;
-
-        telemetry.update();
     }
 
     @Override

@@ -118,8 +118,6 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         } else
             telemetry.addLine("Not using hardware encoders");
 
-        telemetry.update();
-
         frontLeftDrive.setCachingTolerance(0.00005);
         frontRightDrive.setCachingTolerance(0.00005);
         backLeftDrive.setCachingTolerance(0.00005);
@@ -176,8 +174,6 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         } else
 //#endif
             gamepad = new GamepadEx(gamepad1);
-
-        telemetry.update();
     }
 
     @Override

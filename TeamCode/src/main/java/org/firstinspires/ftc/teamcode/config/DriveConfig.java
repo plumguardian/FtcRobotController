@@ -87,7 +87,7 @@ public class DriveConfig {
     public class IMUPanels {
         public double X = 103.6;
         public double Y = 0.0;
-        public double Z = 5.22;
+        public double Z = 0.0;
     }
 
 //#if flavor != competition
