@@ -5,7 +5,6 @@ import com.pedropathing.algorithm.ForesightConfig
 import com.pedropathing.follower.Follower
 import com.pedropathing.revhub.drivetrains.Mecanum
 import com.pedropathing.revhub.drivetrains.MecanumConfig
-import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
 import org.jetbrains.annotations.Contract
 
@@ -17,10 +16,10 @@ object Constants {
         c.frontRightName.set(DriveConfig.MotorName.FRD.name)
         c.backRightName.set(DriveConfig.MotorName.BRD.name)
 
-        c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE)
-        c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE)
-        c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD)
-        c.backRightDirection.set(DcMotorSimple.Direction.FORWARD)
+        c.frontLeftDirection.set(DriveConfig.MotorConfig.motorDirMap[DriveConfig.MotorName.FLD])
+        c.backLeftDirection.set(DriveConfig.MotorConfig.motorDirMap[DriveConfig.MotorName.BLD])
+        c.frontRightDirection.set(DriveConfig.MotorConfig.motorDirMap[DriveConfig.MotorName.FRD])
+        c.backRightDirection.set(DriveConfig.MotorConfig.motorDirMap[DriveConfig.MotorName.BRD])
     }
 
     @JvmField
