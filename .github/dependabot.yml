@@ -32,7 +32,7 @@ updates:
           - "org.jetbrains.kotlin.android"
     ignore:
       - dependency-name: "com.android.tools:r8"
-        versions: [">=9.2.0"]
+        versions: [">=9.5.0"]
     assignees:
       - "plumguardian"
 
