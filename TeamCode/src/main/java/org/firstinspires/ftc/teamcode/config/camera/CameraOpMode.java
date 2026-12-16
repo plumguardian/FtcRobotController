@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.config.DualTelemetry;
 
 import androidx.annotation.NonNull;
 
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.config.HardwareGetter;
@@ -53,6 +54,10 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
 //#if flavor != competition
         telemetry = new DualTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry());
 //#endif
+
+        for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
+
         val hardwareGetter = new HardwareGetter(this);
         val vision = visionSupplier.apply(hardwareGetter);
         visionPortal = vision.visionPortal();
