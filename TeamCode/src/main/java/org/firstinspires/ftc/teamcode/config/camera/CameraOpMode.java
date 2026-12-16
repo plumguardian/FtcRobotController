@@ -27,7 +27,10 @@ import lombok.val;
 
 @RequiredArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
+    /** null after start() */
+    protected HardwareGetter hardwareGetter;
     protected T aprilTagProcessor;
+    /** null after start() */
     private VisionPortal visionPortal;
     private float oldDecimation = 1.5F;
 
@@ -48,30 +51,31 @@ public abstract class CameraOpMode<T extends AprilTagProcessor> extends OpMode {
         public int fps = 30;
     }
 
-    @NonNull
-    protected final HardwareGetter initHardware() {
+    @Override
+    public void init() {
 //#if flavor != competition
         telemetry = new DualTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry());
 //#endif
-        val hardwareGetter = new HardwareGetter(this);
+        hardwareGetter = new HardwareGetter(this);
         val vision = visionSupplier.apply(hardwareGetter);
         visionPortal = vision.visionPortal();
+        aprilTagProcessor = vision.aprilTagProcessor();
+    }
+
+    @Override
+    public void init_loop() {
+        telemetry.addData("Camera State", visionPortal.getCameraState());
+    }
+
+    @Override
+    public void start() {
         try {
             hardwareGetter.waitForVision(visionPortal);
         } catch (InterruptedException e) {
             telemetry.addData("Wait for vision was interrupted", e.getMessage());
         }
-        aprilTagProcessor = vision.aprilTagProcessor();
-        return hardwareGetter;
-    }
+        hardwareGetter = null;
 
-    @Override
-    public void init() {
-        initHardware();
-    }
-
-    @Override
-    public void start() {
 //#if flavor != competition
         PanelsCameraStream.INSTANCE.startStream(visionPortal, CameraTestConfig.fps);
 //#endif
