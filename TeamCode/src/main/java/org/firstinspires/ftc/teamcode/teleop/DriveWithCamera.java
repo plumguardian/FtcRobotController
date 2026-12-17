@@ -83,7 +83,7 @@ public class DriveWithCamera extends CameraOpMode<AprilTagProcessor> {
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
-        val hardwareGetter = super.initHardware();
+        super.init();
         val motors = hardwareGetter.getMotors();
         val frontLeftDrive = motors.frontLeft();
         val frontRightDrive = motors.frontRight();

@@ -230,16 +230,19 @@ public record HardwareGetter(
 
     @SuppressWarnings("BusyWait")
     public void waitForVision(final VisionPortal visionPortal, final long sleepMillis) throws InterruptedException {
-        if (telemetry != null) { // Only do one check instead of every loop
-            while (visionPortal.getCameraState() != VisionPortal.CameraState.STREAMING) {
-                telemetry.addData("Camera State", visionPortal.getCameraState());
-                telemetry.update();
-                Thread.sleep(sleepMillis);
-            }
-        } else {
+        if (telemetry == null) { // Only do one check instead of every loop
             while (visionPortal.getCameraState() != VisionPortal.CameraState.STREAMING)
                 Thread.sleep(sleepMillis);
+            return;
         }
+
+        VisionPortal.CameraState state;
+        while ((state = visionPortal.getCameraState()) != VisionPortal.CameraState.STREAMING) {
+            telemetry.addData("Camera State", state);
+            telemetry.update();
+            Thread.sleep(sleepMillis);
+        }
+        telemetry.addData("Camera State", state);
     }
 
     @NonNull
